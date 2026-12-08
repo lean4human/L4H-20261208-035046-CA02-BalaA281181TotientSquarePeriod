@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-035046-CA02-BalaA281181TotientSquarePeriod",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H,C\\in\\mathbb{Q}[[x]]$ satisfy $H(0)=0$, $H'=C^3$, and $C=\\cosh H$. The exponential generating series of OEIS A281181 is\n$$C(x)=\\sum_{n\\ge 0}a(n)\\frac{x^{2n}}{(2n)!}=1+\\frac{x^2}{2!}+13\\frac{x^4}{4!}+493\\frac{x^6}{6!}+\\cdots.$$\nThus $a(n)=(2n)![x^{2n}]C(x)$ and $a(0)=1$. For every positive integer $k$, prove that the integer sequence $a(n)\\bmod k$ is eventually periodic with a positive period dividing $\\varphi(k)^2$, where $\\varphi$ is Euler’s totient function. Equivalently, for each $k\\ge 1$ there exists $N\\ge 0$ such that\n$$a(n+\\varphi(k)^2)\\equiv a(n)\\pmod{k}\\qquad(n\\ge N).$$",
+          "title": "Bala’s totient-square eventual period conjecture for OEIS A281181",
+          "value": "The totient-square shift gives a uniform bound on the eventual period of this inverse-function sequence in terms of the modulus alone and applies to composite moduli as well as prime powers."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb{Q}[[x]]$ 中取满足 $H(0)=0$、$H'=C^3$、$C=\\cosh H$ 的形式幂级数 $H,C$。OEIS A281181 的指数生成函数为\n$$C(x)=\\sum_{n\\ge 0}a(n)\\frac{x^{2n}}{(2n)!}=1+\\frac{x^2}{2!}+13\\frac{x^4}{4!}+493\\frac{x^6}{6!}+\\cdots.$$\n因此 $a(n)=(2n)![x^{2n}]C(x)$，且 $a(0)=1$。证明对每个正整数 $k$，整数序列 $a(n)\\bmod k$ 最终周期，且存在整除 $\\varphi(k)^2$ 的正周期，其中 $\\varphi$ 为欧拉函数。等价地，对每个 $k\\ge 1$ 都存在 $N\\ge 0$，使得\n$$a(n+\\varphi(k)^2)\\equiv a(n)\\pmod{k}\\qquad(n\\ge N).$$",
+          "title": "Bala 关于 OEIS A281181 的欧拉函数平方最终周期猜想",
+          "value": "欧拉函数的平方仅由模数决定，为这个反函数导出的数列给出统一的最终周期界，涵盖素数幂和一般合数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A281181, Peter Bala’s %C entry dated February 16, 2026, beginning “More generally, we conjecture”. The %N line and %F (3.b) give the defining equation. The first %e expansion, %O (0,3), and Manyama’s coefficient formula in %F specify the indexing and normalization.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the all-positive-moduli conjecture in the February 16, 2026 OEIS comment. Lien-Hung Su gave a written solution in Corollary 3.3 of the October 31, 2026 manuscript (DOI 10.5281/zenodo.23835577), including the stronger half-square bound for moduli at least three. The pinned TrureTuring theorem proves the conjectured square shift along with the rational series and integer coefficient witnesses.",
+        "revision": "3b448b96b008954182de2aa4e40c7a490f5c6599",
+        "sha256": "f310ec22e1ea2ff91172a9345b099a305cc81422daf389c75dac557796267efa"
+      },
+      "state": "preparing",
+      "target_digest": "92e44bfee497273c627245bf0ae61e4a67a9c358ff60bbc8eb2a2bc6c25d6c48"
+    }
+  }
 }
