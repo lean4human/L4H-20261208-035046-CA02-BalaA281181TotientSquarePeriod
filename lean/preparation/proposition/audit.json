@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree zero the two exponential substitutions have constant term one, so C has constant term one. H then has linear coefficient one.",
+      "clause": "source-series",
+      "conclusion": "The pair satisfies the EGF equation from OEIS A281181.",
+      "definitions": "The two formal substitutions and scalar 1/2 are the rational formal power series cosh(H).",
+      "dependencies": "The frozen target imports Mathlib Nat.Totient and PowerSeries.Log. The proof imports the pinned TrureTuring A281181 module and unfolds eCoeff and pow_one to verify the exact frozen statement.",
+      "hypotheses": "H has zero constant term and H prime equals C cubed.",
+      "nonvacuity": "Starting from H(0)=0, the coefficient of H in degree j+1 is determined recursively by degrees through j of cosh(H)^3, divided by j+1.",
+      "quantifiers": "The target supplies a single pair of rational formal series H and C.",
+      "scope_and_credit": "OEIS A281181 %N, %F (3.b), and first %e entry specify the equation and its normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0, the factorial is 1 and the constant coefficient is 1, hence a(0)=1.",
+      "clause": "integer-egf-coefficients",
+      "conclusion": "The witnesses give the full integer sequence corresponding to the OEIS EGF.",
+      "definitions": "The ordinary coefficient at degree 2n is multiplied by (2n)! and compared in ℚ with the integer value.",
+      "dependencies": "The frozen target imports Mathlib Nat.Totient and PowerSeries.Log. The proof imports the pinned TrureTuring A281181 module and unfolds eCoeff and pow_one to verify the exact frozen statement.",
+      "hypotheses": "The coefficient formula uses the same C supplied by the formal series clause.",
+      "nonvacuity": "The ODE recursively gives the displayed initial values 1, 1, 13, and 493. Evenness follows by the uniqueness of H and the same equation for −H(−x).",
+      "quantifiers": "One integer sequence is defined on every natural index, starting at zero.",
+      "scope_and_credit": "OEIS %O (0,3), the first %e expansion, and Seiichi Manyama’s coefficient formula in %F.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints k=1, k=2, and n=N are included. k=0 is excluded.",
+      "clause": "positive-modulus-tail",
+      "conclusion": "The eventual congruence holds on a full infinite tail for each modulus.",
+      "definitions": "Nat indices allow zero. The cutoff is chosen separately for each modulus.",
+      "dependencies": "The frozen target imports Mathlib Nat.Totient and PowerSeries.Log. The proof imports the pinned TrureTuring A281181 module and unfolds eCoeff and pow_one to verify the exact frozen statement.",
+      "hypotheses": "The sole assumption on k is 1 ≤ k.",
+      "nonvacuity": "Positive moduli actually occur, and for every chosen natural N there are indices n≥N.",
+      "quantifiers": "For each positive natural modulus k there is a natural N, and the conclusion applies to all n at or above N.",
+      "scope_and_credit": "Peter Bala, OEIS A281181 %C comment dated February 16, 2026.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "φ(1)=φ(2)=1. Both boundary moduli are present with a shift of one.",
+      "clause": "totient-square-period",
+      "conclusion": "The positive shift φ(k)² is a tail period. Any period dividing it yields the same shift by iteration, and the shift itself is a positive period dividing φ(k)².",
+      "definitions": "Nat.totient is Euler’s totient, with a squared value used as the index increment. Int.ModEq is congruence at the positive modulus cast to integers.",
+      "dependencies": "The frozen target imports Mathlib Nat.Totient and PowerSeries.Log. The proof imports the pinned TrureTuring A281181 module and unfolds eCoeff and pow_one to verify the exact frozen statement.",
+      "hypotheses": "The modulus is positive and the index is at or above its cutoff.",
+      "nonvacuity": "The claim applies to every composite modulus and every prime power. The Lean proof constructs all witnesses and establishes the congruence.",
+      "quantifiers": "The congruence uses the same integer sequence for every k and every n on its tail.",
+      "scope_and_credit": "Bala proposed the square bound. Su’s Corollary 3.3 gives the written solution and the stronger half-square bound for k≥3. The pinned TrureTuring result proves the original square bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "21d9e2b37429b3cf043ea9e13ea7b4936a7a644e60262275cef318c4041a22d1",
+  "repository": "lean4human/L4H-20261208-035046-CA02-BalaA281181TotientSquarePeriod",
+  "reviewer_operation": "site-review-KYO0qT2xBl_fOCTlK4b-CRAdO7g_JM6wlT9KxkYB44Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Bala’s %C entry explicitly states the all-positive-moduli A281181 conjecture. The source EGF, coefficient normalization and offset fix the sequence uniquely. The two translations and frozen Lean target preserve the original bound and all domains. Su’s Corollary 3.3 identifies A281181(n) with b₂,₁(n) and invokes Theorem 3.2 for the all-moduli written solution, with a half-square bound for k≥3. The fixed TrureTuring declaration proves the square-shift proposition, and its exact adapter compiled against the frozen target.",
+  "source_digest": "f310ec22e1ea2ff91172a9345b099a305cc81422daf389c75dac557796267efa",
+  "target_id": "proposition"
+}
