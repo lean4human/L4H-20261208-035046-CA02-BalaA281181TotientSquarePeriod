@@ -24,6 +24,30 @@
           "value": "欧拉函数的平方仅由模数决定，为这个反函数导出的数列给出统一的最终周期界，涵盖素数幂和一般合数。"
         }
       },
+      "review": {
+        "boundary_cases": "The series begins at n=0 with value one. Both k=1 and k=2 use shift one. Every n≥N includes the endpoint N.",
+        "correspondence": {
+          "conclusion": "The integer sequence from the source EGF has the eventual period φ(k)² for each positive modulus k.",
+          "correspondence": "The frozen English and Chinese statements agree with the posted revision and with the Lean witnesses, coefficient normalization, quantifier order, and congruence. The exact shift is equivalent to a positive eventual period dividing φ(k)².",
+          "definitions": "The %N, %F (3.b), first %e, and %O entries specify the EGF equation, zero-constant primitive, and zero-based factorial-scaled even coefficients. Manyama’s %F recurrence also gives the integer coefficients.",
+          "hypotheses": "The generating series are over ℚ with H(0)=0. The modulus is any k≥1 and the shift congruence is required at every n≥N.",
+          "reviewer": "site-review-KYO0qT2xBl_fOCTlK4b-CRAdO7g_JM6wlT9KxkYB44Q",
+          "scope": "Bala’s original A281181 assertion concerns the period bound φ(k)². Su’s later stronger bound φ(k)²/2 is credited for k≥3. The target poses the A281181 conjecture with its own source EGF and all positive moduli.",
+          "source_statement": "OEIS A281181 internal revision 103, Bala’s February 16, 2026 %C entry beginning “More generally, we conjecture”, asserts eventual periodicity with period dividing φ(k)² for every positive k."
+        },
+        "dependencies": "The frozen target imports Mathlib Nat.Totient and PowerSeries.Log. The proof imports the pinned TrureTuring A281181 module and unfolds eCoeff and pow_one to verify the exact frozen statement.",
+        "domains": "Rational formal power series, integer coefficients, zero-based natural sequence indices, positive natural moduli, and a natural cutoff for each modulus.",
+        "evidence": {
+          "audit_sha256": "b9653a438a34e8a092ffd9a9a0a6f3d25dd74354a044858647572b4a8c30d2ad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "21d9e2b37429b3cf043ea9e13ea7b4936a7a644e60262275cef318c4041a22d1"
+        },
+        "nonvacuity": "The source ODE has a unique solution for its normalized primitive by coefficient recursion. The integer coefficient sequence starts 1, 1, 13, 493. The compiled proof produces series and integer witnesses and a cutoff for every modulus.",
+        "preparer": "site-publication-3b448b96b008954182de2aa4e40c7a490f5c6599",
+        "reviewer": "site-review-KYO0qT2xBl_fOCTlK4b-CRAdO7g_JM6wlT9KxkYB44Q",
+        "source_sha256": "f310ec22e1ea2ff91172a9345b099a305cc81422daf389c75dac557796267efa",
+        "target_digest": "92e44bfee497273c627245bf0ae61e4a67a9c358ff60bbc8eb2a2bc6c25d6c48"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "3b448b96b008954182de2aa4e40c7a490f5c6599",
         "sha256": "f310ec22e1ea2ff91172a9345b099a305cc81422daf389c75dac557796267efa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "92e44bfee497273c627245bf0ae61e4a67a9c358ff60bbc8eb2a2bc6c25d6c48"
     }
   }
